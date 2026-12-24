@@ -50,7 +50,7 @@ a JSON file with this lab's synthetic data to your download directory.
 
 ## What runs here
 
-This is a **source preview** for teaching. It is not a production authority.
+This **v0.1.0 source release** uses synthetic records for teaching. Keep production data outside the lab.
 The browser calls [Schema](https://github.com/fjellgrunn/schema),
 [Contracts](https://github.com/fjellgrunn/contracts),
 [Bridge](https://github.com/fjellgrunn/bridge),
@@ -64,8 +64,9 @@ tested revisions. Changing the listing never switches the lab runtime.
   memory using generated table and column names, typed primary and foreign
   keys, deferred constraints and transactions. It stores scalar fields in
   columns and event metadata in JSON. It is scoped to these fixtures.
-  A normal run uses embedded WebAssembly. On hosts without WebAssembly
-  compilation, a pinned compatibility build runs SQLite in JavaScript.
+  A normal run uses embedded WebAssembly. If WebAssembly is unavailable or
+  the SQLite module fails to instantiate, a bundled JavaScript build takes
+  over. Neither path needs an external database or module download.
   The latter is deprecated by sql.js. Retest both paths before updating it.
 - [Journey](src/engine.ts) runs SQL, compares business facts, projects views,
   packs a full document tree, then restores into a second SQLite database.

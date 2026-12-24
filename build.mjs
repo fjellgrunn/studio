@@ -27,20 +27,31 @@ await build({
   format: "esm",
   outfile: "build/engine.mjs",
 });
-// SQLite loads from the document. Probe for WebAssembly before invoking the
-// runtime. Use the JS build on hosts that restrict compilation.
+// Inline the SQLite binary. Handle rejection from the real WebAssembly
+// instance as well as missing support. The Emscripten hook prevents a
+// failed asynchronous instantiation from escaping the loader promise.
 const engine = (name) =>
   "(() => {\n" +
   file("node_modules/sql.js/dist/sql-" + name + ".js") +
   "\nreturn initSqlJs;})()";
 const sql = `window.initSqlJs=async function(){
  const fallback=()=>{document.getElementById('runtime').textContent='JavaScript';return ${engine("asm")}()}
+
+ if(typeof WebAssembly==="undefined") return fallback()
  try{
- new WebAssembly.Module(new Uint8Array([0,97,115,109,1,0,0,0]))
+  const bytes=Uint8Array.from(atob("${data("node_modules/sql.js/dist/sql-wasm-browser.wasm")}"), c=>c.charCodeAt(0))
+  const runtime=await new Promise((resolve,reject)=>{
+    ${engine("wasm-browser")}({
+      instantiateWasm(imports,receive){
+        Promise.resolve().then(()=>WebAssembly.instantiate(bytes,imports))
+          .then(({instance,module})=>receive(instance,module)).catch(reject)
+        return {}
+      }
+    }).then(resolve,reject)
+  })
+  document.getElementById('runtime').textContent='WebAssembly'
+  return runtime
  }catch{return fallback()}
- const runtime=await ${engine("wasm-inline")}()
- document.getElementById('runtime').textContent='WebAssembly'
- return runtime
 }`;
 const app = await build({
   entryPoints: ["src/app.ts"],

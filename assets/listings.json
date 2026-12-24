@@ -2,19 +2,19 @@
   "schema": {
     "typescript": {
       "repo": "schema",
-      "head": "2c44e0416a400afb09816e3c964288b87b565a98",
+      "head": "b73c7a57dffb9bb2b226257810a33ebb00d64fea",
       "path": "examples/demo.mjs",
       "source": "import { readFileSync } from \"node:fs\";\nimport { domain, generate, snapshot, project } from \"../dist/index.js\";\nconst read = (name) =>\n  JSON.parse(\n    readFileSync(new URL(\"../fixtures/\" + name + \".json\", import.meta.url)),\n  );\nconst d = domain(read(\"ledger\"));\nconst rows = snapshot(d, read(\"ledger-items\"));\nconst output = generate(d);\nconsole.log(\n  JSON.stringify(\n    {\n      view: project(d, rows[2], \"summary\"),\n      entryTable: output.mapping.entry,\n      artifacts: Object.keys(output),\n    },\n    null,\n    2,\n  ),\n);\n"
     },
     "rust": {
       "repo": "rust-schema",
-      "head": "81ac9197821aa30994a626ec2127b0321f902cb7",
+      "head": "83c2099ba65be7fe972e04da649d022b0119ef9b",
       "path": "examples/demo.rs",
       "source": "use fjell_schema::{domain, project, snapshot};\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let d = domain(&serde_json::from_str(include_str!(\n        \"../fixtures/ledger.json\"\n    ))?)?;\n    let rows = snapshot(\n        &d,\n        &serde_json::from_str(include_str!(\"../fixtures/ledger-items.json\"))?,\n    )?;\n    println!(\n        \"{}\",\n        serde_json::to_string_pretty(&project(&d, &rows[2], \"summary\")?)?\n    );\n    Ok(())\n}\n"
     },
     "python": {
       "repo": "python-schema",
-      "head": "3af032b96839d52d0dbe310c178dacd2b6f655f7",
+      "head": "753e07854c97d16976d61db24fa3259d154c6f74",
       "path": "examples/demo.py",
       "source": "import json\nfrom pathlib import Path\n\nfrom fjell_schema import domain, project, snapshot\n\n\ndef load(name):\n    return json.loads((Path(__file__).parents[1] / \"fixtures\" / (name + \".json\")).read_text())\n\n\nprofile = domain(load(\"ledger\"))\nrows = snapshot(profile, load(\"ledger-items\"))\nprint(json.dumps(project(profile, rows[2], \"summary\"), indent=2))\n"
     }
@@ -22,19 +22,19 @@
   "contracts": {
     "typescript": {
       "repo": "contracts",
-      "head": "d762c0c1148af00a876f3172e9a208b4573f3b8f",
+      "head": "d64bb757c7edc165b1723b173d36f56ebae78b88",
       "path": "examples/demo.mjs",
       "source": "import { readFileSync } from \"node:fs\";\nimport { domain } from \"@fjell/schema\";\nimport { facts, audit, compare } from \"../dist/index.js\";\nconst load = (n) =>\n  JSON.parse(\n    readFileSync(new URL(\"../fixtures/\" + n + \".json\", import.meta.url)),\n  );\nconst d = domain(load(\"cup\")),\n  rows = load(\"cup-transfer\"),\n  rules = load(\"cup-contract\");\nconsole.log(\n  JSON.stringify(\n    {\n      storage: compare(d, load(\"cup-items\"), rows),\n      score: facts(d, rows, rules).score,\n      history: audit(d, rows, rules),\n    },\n    null,\n    2,\n  ),\n);\n"
     },
     "rust": {
       "repo": "rust-contracts",
-      "head": "f8b4e122fec4899097248659c3593e1da7fc124b",
+      "head": "29e077dc209815fc82cbfc419e72d031237885a2",
       "path": "examples/demo.rs",
       "source": "use fjell_contracts::{audit, compare, facts};\nuse fjell_schema::domain;\nuse serde_json::{Value as V, json};\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let load = |n: &str| -> Result<V, Box<dyn std::error::Error>> {\n        Ok(serde_json::from_str(&std::fs::read_to_string(format!(\n            \"fixtures/{n}.json\"\n        ))?)?)\n    };\n    let d = domain(&load(\"cup\")?)?;\n    let rows = load(\"cup-transfer\")?;\n    let rules = load(\"cup-contract\")?;\n    println!(\n        \"{}\",\n        json!({\"storage\":compare(&d,&load(\"cup-items\")?,&rows)?,\"score\":facts(&d,&rows,&rules)?[\"score\"],\"history\":audit(&d,&rows,&rules)?})\n    );\n    Ok(())\n}\n"
     },
     "python": {
       "repo": "python-contracts",
-      "head": "a45c8fbd2b478fef98375ed031d9dfe59b29f007",
+      "head": "1318a917e36d4bb5a64c1a18084a320f49326063",
       "path": "examples/demo.py",
       "source": "import json\nfrom pathlib import Path\n\nfrom fjell_schema import domain\n\nfrom fjell_contracts import audit, compare, facts\n\n\ndef load(n):\n    return json.loads((Path(__file__).parents[1] / \"fixtures\" / (n + \".json\")).read_text())\n\n\nd = domain(load(\"cup\"))\nrows = load(\"cup-transfer\")\nrules = load(\"cup-contract\")\nprint(\n    json.dumps(\n        {\n            \"storage\": compare(d, load(\"cup-items\"), rows),\n            \"score\": facts(d, rows, rules)[\"score\"],\n            \"history\": audit(d, rows, rules),\n        },\n        indent=2,\n    )\n)\n"
     }
@@ -42,19 +42,19 @@
   "bridge": {
     "typescript": {
       "repo": "bridge",
-      "head": "4dad9845ba1ac6cfdcec000a58af754c3855e9c5",
+      "head": "d8b6d8161f5ac32e226963d7f018bf12caddc0c3",
       "path": "examples/demo.mjs",
       "source": "import { readFileSync } from \"node:fs\";\nimport { domain } from \"@fjell/schema\";\nimport {\n  pack,\n  unpack,\n  plan,\n  advance,\n  verify,\n  rollback,\n} from \"../dist/index.js\";\nimport { SQLiteStore } from \"../dist/sqlite.js\";\nconst load = (n) =>\n  JSON.parse(\n    readFileSync(new URL(\"../fixtures/\" + n + \".json\", import.meta.url)),\n  );\nconst d = domain(load(\"ledger\")),\n  doc = pack(d, load(\"ledger-items\"));\nconst target = new SQLiteStore(process.argv[2] ?? \":memory:\", \"demo/ledger\");\ntry {\n  const transfer = plan(d, unpack(d, doc), target.read());\n  let state = null;\n  do {\n    state = await advance(transfer, target, state, 2);\n  } while (!state.complete);\n  console.log(\n    JSON.stringify({\n      created: state.count,\n      verification: verify(transfer, target.read()),\n    }),\n  );\n  if (!process.argv[2]) await rollback(transfer, target, state);\n} finally {\n  target.close();\n}\n"
     },
     "rust": {
       "repo": "rust-bridge",
-      "head": "2579c6b4bc205a9b9aea9a29ccfc0feb2de913dd",
+      "head": "da60bc9d9f63d5e2fbe381dc55b13f2afc9cf461",
       "path": "examples/demo.rs",
       "source": "use fjell_bridge::{MemoryStore, Store, advance, pack, plan, rollback, unpack, verify};\nuse fjell_schema::domain;\nuse serde_json::json;\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let d = domain(&serde_json::from_str(include_str!(\n        \"../fixtures/ledger.json\"\n    ))?)?;\n    let doc = pack(\n        &d,\n        &serde_json::from_str(include_str!(\"../fixtures/ledger-items.json\"))?,\n    )?;\n    let mut store = MemoryStore::new(\"demo/ledger\", &[]);\n    let p = plan(&d, &json!(unpack(&d, &doc)?), &store.read()?)?;\n    let mut r = advance(&p, &mut store, None, 2)?;\n    while r[\"complete\"] != true {\n        r = advance(&p, &mut store, Some(&r), 2)?;\n    }\n    println!(\n        \"{}\",\n        json!({\"created\":r[\"count\"],\"verification\":verify(&p,&store.read()?)?})\n    );\n    rollback(&p, &mut store, &r)?;\n    Ok(())\n}\n"
     },
     "python": {
       "repo": "python-bridge",
-      "head": "0a4ceb2c87f4ab10d5d574f445f5dc50be84c0c0",
+      "head": "0b0e79fc2bc63b601f37b83d823db4eeec9e630d",
       "path": "examples/demo.py",
       "source": "import json\nimport sys\nfrom contextlib import closing\nfrom pathlib import Path\n\nfrom fjell_schema import domain\n\nfrom fjell_bridge import advance, pack, plan, rollback, unpack, verify\nfrom fjell_bridge.stores import SQLiteStore\n\n\ndef load(n):\n    return json.loads((Path(__file__).parents[1] / \"fixtures\" / (n + \".json\")).read_text())\n\n\nd = domain(load(\"ledger\"))\ndoc = pack(d, load(\"ledger-items\"))\nwith closing(\n    SQLiteStore(sys.argv[1] if len(sys.argv) > 1 else \":memory:\", \"demo/ledger\")\n) as store:\n    transfer = plan(d, unpack(d, doc), store.read())\n    state = None\n    while not state or not state[\"complete\"]:\n        state = advance(transfer, store, state, 2)\n    print(\n        json.dumps({\"created\": state[\"count\"], \"verification\": verify(transfer, store.read())})\n    )\n    if len(sys.argv) == 1:\n        rollback(transfer, store, state)\n"
     }
@@ -62,19 +62,19 @@
   "graph-planner": {
     "typescript": {
       "repo": "graph-planner",
-      "head": "8b0497f15a39017dc531140a1382a8c65598fc15",
+      "head": "508a9c2c0c6482b8ac7076a80fea5c33a18fe268",
       "path": "examples/demo.mjs",
       "source": "import { readFileSync } from \"node:fs\";\nimport { domain } from \"@fjell/schema\";\nimport { execute, memory } from \"../dist/index.js\";\nconst load = (n) =>\n  JSON.parse(\n    readFileSync(new URL(\"../fixtures/ledger\" + n + \".json\", import.meta.url)),\n  );\nconst d = domain(load(\"\"));\nconst result = await execute(\n  d,\n  load(\"-readers\"),\n  load(\"-query\"),\n  memory(d, load(\"-items\"), () => true),\n);\nconsole.log(JSON.stringify(result, null, 2));\n"
     },
     "rust": {
       "repo": "rust-graph-planner",
-      "head": "f37ca0be547ea19edc5a9349b377274f811b78dc",
+      "head": "dc9826402d19230949b8f58b5127aebbdc637501",
       "path": "examples/demo.rs",
       "source": "use fjell_graph_planner::{execute, memory};\nuse fjell_schema::domain;\nuse serde_json::{Value as V, json};\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let load = |n: &str| -> Result<V, Box<dyn std::error::Error>> {\n        Ok(serde_json::from_str(&std::fs::read_to_string(format!(\n            \"fixtures/ledger{n}.json\"\n        ))?)?)\n    };\n    let d = domain(&load(\"\")?)?;\n    let mut reader = memory(&d, &load(\"-items\")?, |_| true)?;\n    let result = execute(\n        &d,\n        &load(\"-readers\")?,\n        &load(\"-query\")?,\n        &mut reader,\n        &json!({}),\n    )?;\n    println!(\"{}\", serde_json::to_string_pretty(&result)?);\n    Ok(())\n}\n"
     },
     "python": {
       "repo": "python-graph-planner",
-      "head": "1ba68b0a38fb908c9db786f80a87b8be55e8fcac",
+      "head": "0cf429db782b90098da6253f0b58ca247ef30eb2",
       "path": "examples/demo.py",
       "source": "import json\nfrom pathlib import Path\n\nfrom fjell_schema import domain\n\nfrom fjell_graph_planner import execute, memory\n\n\ndef load(n):\n    return json.loads(\n        (Path(__file__).parents[1] / \"fixtures\" / (\"ledger\" + n + \".json\")).read_text()\n    )\n\n\nd = domain(load(\"\"))\nreader = memory(d, load(\"-items\"), lambda _: True)\nprint(json.dumps(execute(d, load(\"-readers\"), load(\"-query\"), reader), indent=2))\n"
     }
@@ -82,19 +82,19 @@
   "sync": {
     "typescript": {
       "repo": "sync",
-      "head": "d0e969fd7398b52eaa4f677026cc30eb687af251",
+      "head": "df4181e4dbfc80c2eb192cc0e66774dade368020",
       "path": "examples/demo.mjs",
       "source": "import { readFileSync } from \"node:fs\";\nimport { domain } from \"@fjell/schema\";\nimport { start, checkout, edit, reconcile } from \"../dist/index.js\";\nconst load = (n) =>\n  JSON.parse(\n    readFileSync(new URL(\"../fixtures/\" + n + \".json\", import.meta.url)),\n  );\nconst d = domain(load(\"cup\")),\n  { record, grant } = load(\"offline\");\nlet state = start(d, grant.scope, record);\nconst copy = checkout(d, state, grant);\nfor (const request of [\n  edit(copy, \"device-1\", { shirt: 11 }),\n  edit(copy, \"device-2\", { shirt: 9 }),\n  edit(copy, \"device-1\", { shirt: 11 }),\n]) {\n  const { next, outcome, replayed } = reconcile(\n    d,\n    state,\n    request,\n    grant,\n    \"2026-07-01T00:00:00.000Z\",\n  );\n  console.log(JSON.stringify({ outcome, replayed }));\n  state = next;\n}\n"
     },
     "rust": {
       "repo": "rust-sync",
-      "head": "5a07229cfc24171bff2659de64908dbb684be4d6",
+      "head": "f2b2792c1548837ab48ec5243e14771f301ca9f8",
       "path": "examples/demo.rs",
       "source": "use fjell_schema::domain;\nuse fjell_sync::{checkout, edit, reconcile, start};\nuse serde_json::{Value as V, json};\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let d = domain(&serde_json::from_str(include_str!(\"../fixtures/cup.json\"))?)?;\n    let fixture: V = serde_json::from_str(include_str!(\"../fixtures/offline.json\"))?;\n    let grant = &fixture[\"grant\"];\n    let mut state = start(\n        &d,\n        grant[\"scope\"].as_str().ok_or(\"scope\")?,\n        &fixture[\"record\"],\n    )?;\n    let copy = checkout(&d, &state, grant)?;\n    for (op, shirt) in [(\"device-1\", 11), (\"device-2\", 9), (\"device-1\", 11)] {\n        let mut result = reconcile(\n            &d,\n            &state,\n            &edit(&copy, op, &json!({\"shirt\":shirt}))?,\n            grant,\n            \"2026-07-01T00:00:00.000Z\",\n        )?;\n        state = result\n            .as_object_mut()\n            .ok_or(\"result\")?\n            .remove(\"next\")\n            .ok_or(\"state\")?;\n        println!(\"{result}\");\n    }\n    Ok(())\n}\n"
     },
     "python": {
       "repo": "python-sync",
-      "head": "7c8b3643c8f3c1c5faebe1bd0337c75835e1ebbd",
+      "head": "a875816180acc2b40795b0e63a1c9c8ff5e8d57b",
       "path": "examples/demo.py",
       "source": "import json\nfrom pathlib import Path\n\nfrom fjell_schema import domain\n\nfrom fjell_sync import checkout, edit, reconcile, start\n\n\ndef load(n):\n    return json.loads((Path(__file__).parents[1] / \"fixtures\" / (n + \".json\")).read_text())\n\n\nd = domain(load(\"cup\"))\nfixture = load(\"offline\")\ng = fixture[\"grant\"]\nstate = start(d, g[\"scope\"], fixture[\"record\"])\ncopy = checkout(d, state, g)\nfor operation, shirt in [(\"device-1\", 11), (\"device-2\", 9), (\"device-1\", 11)]:\n    result = reconcile(\n        d, state, edit(copy, operation, {\"shirt\": shirt}), g, \"2026-07-01T00:00:00.000Z\"\n    )\n    state = result.pop(\"next\")\n    print(json.dumps(result))\n"
     }
@@ -102,19 +102,19 @@
   "time": {
     "typescript": {
       "repo": "time",
-      "head": "f4afea04994d7e82175d312f4714afd9e2fc9996",
+      "head": "0c09262a75caf0a7ac1010b47530610c4954a40e",
       "path": "examples/demo.mjs",
       "source": "import { readFileSync } from \"node:fs\";\nimport { domain } from \"@fjell/schema\";\nimport { history, asOf } from \"../dist/index.js\";\nconst load = (n) =>\n  JSON.parse(\n    readFileSync(new URL(\"../fixtures/\" + n + \".json\", import.meta.url)),\n  );\nconst d = domain(load(\"ledger\")),\n  { scope, key, events, queries } = load(\"history\"),\n  h = history(d, scope, events);\nfor (const { effective, knownAt } of queries)\n  console.log(\n    JSON.stringify({\n      effective,\n      knownAt,\n      amount: asOf(d, h, scope, key, effective, knownAt)?.amountMinor ?? null,\n    }),\n  );\n"
     },
     "rust": {
       "repo": "rust-time",
-      "head": "bdf9d5b4c3b43d10d91e9f92d5ac893a2d2cd4c3",
+      "head": "5bf0231c92ef6163289b503f6c0c1421b7f4ccb4",
       "path": "examples/demo.rs",
       "source": "use fjell_schema::domain;\nuse fjell_time::{as_of, history};\nuse serde_json::Value as V;\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let d = domain(&serde_json::from_str(include_str!(\n        \"../fixtures/ledger.json\"\n    ))?)?;\n    let f: V = serde_json::from_str(include_str!(\"../fixtures/history.json\"))?;\n    let scope = f[\"scope\"].as_str().ok_or(\"scope\")?;\n    let h = history(&d, scope, &f[\"events\"])?;\n    for q in f[\"queries\"].as_array().ok_or(\"queries\")? {\n        let t = q[\"effective\"].as_str().ok_or(\"time\")?;\n        let k = q[\"knownAt\"].as_str().ok_or(\"known\")?;\n        println!(\n            \"{t} {k} {}\",\n            as_of(&d, &h, scope, &f[\"key\"], t, k)?[\"amountMinor\"]\n        );\n    }\n    Ok(())\n}\n"
     },
     "python": {
       "repo": "python-time",
-      "head": "306a24dc29d6d5c49a176f4ba092adf911beb7f6",
+      "head": "483c52fea30b11ca0080333fd0f1841737fb1588",
       "path": "examples/demo.py",
       "source": "import json\nfrom pathlib import Path\n\nfrom fjell_schema import domain\n\nfrom fjell_time import as_of, history\n\n\ndef load(n):\n    return json.loads((Path(__file__).parents[1] / \"fixtures\" / (n + \".json\")).read_text())\n\n\nd = domain(load(\"ledger\"))\nx = load(\"history\")\nh = history(d, x[\"scope\"], x[\"events\"])\nfor case in x[\"queries\"]:\n    r = as_of(d, h, x[\"scope\"], x[\"key\"], case[\"effective\"], case[\"knownAt\"])\n    print(case[\"effective\"], case[\"knownAt\"], r and r[\"amountMinor\"])\n"
     }

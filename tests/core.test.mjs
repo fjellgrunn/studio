@@ -284,3 +284,17 @@ test("single document build with bundled font, credits and no external dependenc
   assert.ok(html.includes("data:font/woff2;base64,"));
   assert.doesNotMatch(html, /<script[^>]*\ssrc=|@@[a-z]+@@/i);
 });
+
+test("an exported Doctor project is detached from subsequent journeys", (t) => {
+  const j = setup(t, "ledger");
+  const p = j.report();
+  const original = structuredClone(p);
+  p.domain.name = "Changed";
+  p.items[0].label = "Local experiment";
+  p.contract.checks[0].name = "updated";
+  p.graph.query.select.length = 0;
+  p.graph.readers.sources.account.fields.length = 0;
+  assert.deepEqual(j.report(), original);
+  const later = setup(t, "ledger");
+  assert.deepEqual(later.report(), original);
+});

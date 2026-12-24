@@ -1,7 +1,7 @@
 {
   "name": "fjell-studio",
   "private": true,
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "type": "module",
   "description": "Interactive field guide for the Fjell portable Item model.",
   "license": "Apache-2.0",
@@ -19,13 +19,13 @@
     "example": "node examples/demo.mjs"
   },
   "dependencies": {
-    "@fjell/bridge": "https://codeload.github.com/fjellgrunn/bridge/tar.gz/4dad9845ba1ac6cfdcec000a58af754c3855e9c5",
-    "@fjell/contracts": "https://codeload.github.com/fjellgrunn/contracts/tar.gz/d762c0c1148af00a876f3172e9a208b4573f3b8f",
-    "@fjell/doctor": "https://codeload.github.com/fjellgrunn/doctor/tar.gz/0be3ee6253baaee9c134311eceb9102a8e7e469f",
-    "@fjell/graph-planner": "https://codeload.github.com/fjellgrunn/graph-planner/tar.gz/8b0497f15a39017dc531140a1382a8c65598fc15",
-    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/2c44e0416a400afb09816e3c964288b87b565a98",
-    "@fjell/sync": "https://codeload.github.com/fjellgrunn/sync/tar.gz/d0e969fd7398b52eaa4f677026cc30eb687af251",
-    "@fjell/time": "https://codeload.github.com/fjellgrunn/time/tar.gz/f4afea04994d7e82175d312f4714afd9e2fc9996",
+    "@fjell/bridge": "https://codeload.github.com/fjellgrunn/bridge/tar.gz/d8b6d8161f5ac32e226963d7f018bf12caddc0c3",
+    "@fjell/contracts": "https://codeload.github.com/fjellgrunn/contracts/tar.gz/d64bb757c7edc165b1723b173d36f56ebae78b88",
+    "@fjell/doctor": "https://codeload.github.com/fjellgrunn/doctor/tar.gz/b7787c419c9eb71ecf192093a2cefa38d7ced431",
+    "@fjell/graph-planner": "https://codeload.github.com/fjellgrunn/graph-planner/tar.gz/508a9c2c0c6482b8ac7076a80fea5c33a18fe268",
+    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/b73c7a57dffb9bb2b226257810a33ebb00d64fea",
+    "@fjell/sync": "https://codeload.github.com/fjellgrunn/sync/tar.gz/df4181e4dbfc80c2eb192cc0e66774dade368020",
+    "@fjell/time": "https://codeload.github.com/fjellgrunn/time/tar.gz/0c09262a75caf0a7ac1010b47530610c4954a40e",
     "graphql": "17.1.0",
     "sql.js": "1.17.0"
   },

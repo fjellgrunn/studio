@@ -93,7 +93,12 @@ def visit(browser, url, engine, compat, folder, run_axe, inline):
             else None
         ),
     )
-    if compat:
+    if compat == "instantiate":
+        # Small feature probes can pass even if the real module cannot instantiate.
+        page.add_init_script("""
+            WebAssembly.instantiate=async()=>{ throw new Error('test: module unavailable'); }
+        """)
+    elif compat:
         page.add_init_script(
             "Object.defineProperty(window,'WebAssembly',{value:undefined})"
         )
@@ -299,6 +304,15 @@ def main():
                 url + "?journey=ledger&language=rust",
                 args.engine,
                 True,
+                args.result,
+                False,
+                not args.url,
+            )
+            visit(
+                browser,
+                url + "?journey=ledger&language=rust",
+                args.engine,
+                "instantiate",
                 args.result,
                 False,
                 not args.url,

@@ -292,7 +292,9 @@ export class Journey {
       this.world === "cup"
         ? digest(this.source, this.mode).answers
         : facts(this.d, this.rows, w.contract);
-    return {
+    // A saved project can be customized without mutating the active catalog
+    // or the fixture definitions used by the next journey.
+    return structuredClone({
       format: "fjell.project/1",
       domain: this.d,
       items: this.rows,
@@ -300,7 +302,7 @@ export class Journey {
       answers,
       target: this.target.read(),
       graph: { readers: w.readers, query: w.query },
-    };
+    });
   }
   check() {
     return inspect(this.report());
