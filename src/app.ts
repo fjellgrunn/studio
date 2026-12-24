@@ -94,6 +94,7 @@ async function run() {
     budget = false;
   let j = new Journey(SQL, world);
   let rendering = false;
+  let copyAttempt = 0;
   function sample() {
     return examples[packages[demo]!][languages[lang]!];
   }
@@ -259,19 +260,33 @@ async function run() {
             demo = Number((t as HTMLSelectElement).value);
             renderAll = false;
             break;
-          case "copy":
-            try {
-              await navigator.clipboard.writeText(sample().source);
-              t.textContent = "Copied";
-            } catch {
-              const r = document.createRange();
-              r.selectNodeContents(by("source").querySelector("code")!);
-              const s = getSelection();
-              s?.removeAllRanges();
-              s?.addRange(r);
-              t.textContent = "Selected";
-            }
+          case "copy": {
+            // Select synchronously so keyboard copy always works, even when the
+            // browser leaves the clipboard permission prompt pending.
+            const range = document.createRange();
+            range.selectNodeContents(by("source").querySelector("code")!);
+            const selection = getSelection();
+            selection?.removeAllRanges();
+            selection?.addRange(range);
+            t.textContent = "Selected";
+            by("announce").textContent =
+              "Example selected. Use your copy shortcut if needed.";
+            const text = sample().source;
+            const ticket = String(++copyAttempt);
+            t.dataset.attempt = ticket;
+            void (async () => {
+              try {
+                await navigator.clipboard.writeText(text);
+                if (t.isConnected && t.dataset.attempt === ticket) {
+                  t.textContent = "Copied";
+                  by("announce").textContent = "Example copied.";
+                }
+              } catch {
+                /* Keep the selected text available for manual copy. */
+              }
+            })();
             return;
+          }
           default:
             return;
         }

@@ -44,6 +44,39 @@ def axe(page):
     assert not result, result
 
 
+def exercise_copy(page):
+    # Permission requests may finish late or never. Navigation must keep working.
+    page.evaluate("""() => {
+      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+        writeText: text=>new Promise(resolve=>{
+          window.chosen=text
+          window.finish=resolve
+        })
+      }})
+    }""")
+    source = page.locator("#source code").text_content()
+    page.locator("#copy").click()
+    assert page.evaluate("window.chosen") == source
+    assert page.locator("#copy").inner_text() == "Selected"
+    assert page.evaluate("getSelection().toString()").strip() == source.strip()
+    page.locator("#language-1").click()
+    assert page.locator("#language-1").get_attribute("aria-pressed") == "true"
+    page.evaluate("window.finish()")
+    assert page.locator("#copy").inner_text() == "Copy"
+    page.locator("#copy").click()
+    page.evaluate("window.finish()")
+    assert page.locator("#copy").inner_text() == "Copied"
+    page.evaluate(
+        "() => {navigator.clipboard.writeText=()=>Promise.reject(new Error('denied'))}"
+    )
+    page.locator("#copy").click()
+    assert page.locator("#copy").inner_text() == "Selected"
+    assert (
+        page.evaluate("getSelection().toString()").strip()
+        == page.locator("#source code").text_content().strip()
+    )
+
+
 def visit(browser, url, engine, compat, folder, run_axe, inline):
     page = browser.new_page(reduced_motion="reduce", accept_downloads=True)
     page.set_default_timeout(8000)
@@ -226,6 +259,7 @@ def visit(browser, url, engine, compat, folder, run_axe, inline):
             assert text("score") == "−$35.50"
     click("copy")
     assert text("copy") in ("Copied", "Selected")
+    exercise_copy(page)
     click("credits")
     assert el("notices").is_visible()
     page.keyboard.press("Escape")
