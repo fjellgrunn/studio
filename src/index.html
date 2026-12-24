@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Follow a Fjell Item through SQL, documents, APIs and the browser. Replay a player transfer or a corrected account entry, then verify the result.">
+<title>Fjell Studio · One Item, many stores</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@favicon@@">
+<style>@@css@@</style>
+</head>
+<body>
+<a class="skip" href="#experiments">Skip to experiments</a>
+<header><div class="wrap bar">
+ <a class="brand" href="https://getfjell.com/" aria-label="Fjell Studio · Back to the field guide"><svg aria-hidden="true" width="39" height="30" viewBox="0 0 40 30"><path d="M2 27 15 3l10 18 5-10 8 16H2Z" stroke="currentColor" stroke-width="2.3" fill="none"/></svg> Fjell <span>Studio</span></a>
+ <div class="worlds" role="group" aria-label="Choose a journey">
+ <button id="cup" data-world="cup" aria-pressed="true">Fjell Cup</button><button id="ledger" data-world="ledger" aria-pressed="false">Account ledger</button>
+ </div>
+ <div class="utils"><button id="reset" class="text"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 3v6h6M3 9a7.2 7.2 0 1 1 1.8 6"/></svg>Reset</button>
+ <a class="text" href="https://github.com/fjellgrunn/studio">Source <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12 12 2M3 2H12V11"/></svg></span></a></div>
+</div></header>
+<main class="wrap">
+<noscript><h1>Fjell Studio</h1><p>Enable JavaScript to run this self-contained SQLite lab. You can also read the <a href="https://github.com/fjellgrunn/specification">portable Item guide</a> and run the examples locally.</p></noscript>
+<div role="status" id="progress">Starting SQLite…</div>
+<div id="app" hidden>
+ <section class="scene" aria-labelledby="question"><div class="story" id="story"></div><div id="pitch"></div></section>
+ <section id="experiments" aria-labelledby="experiment">
+ <div class="sectionTitle"><div><div class="eyebrow">Workbench</div><h2 id="experiment">Follow the Item</h2></div><div id="tabs" class="tabs" role="group" aria-label="Experiment"></div></div>
+ <div id="detail"></div>
+ </section>
+ <section id="examples" aria-labelledby="examples-label"><div class="sectionTitle"><div><div class="eyebrow">Native examples</div><h2 id="examples-label">Run it locally</h2></div>
+ <div class="tabs" id="languages" role="group" aria-label="Code language"></div></div>
+ <div id="source"></div></section>
+</div>
+<div class="sr" id="announce" role="status"></div>
+</main>
+<footer class="wrap"><div><strong>Fjell Studio</strong> <span>Source preview · Synthetic data · Local SQLite · <span id="runtime">Loading</span></span></div><div><a href="https://github.com/fjellgrunn/specification">Specification</a> <a href="https://github.com/fjellgrunn/conformance">Conformance</a> <button id="credits" class="text">Credits</button></div></footer>
+<dialog id="notices" aria-label="Credits"><div><button id="dismiss">Close</button><h2>Credits</h2><p>Club crests and typography from the Fjell field guide. Synthetic fixtures adapted from <a href="https://github.com/fjellgrunn/example-team">example-team</a>. All examples link to their corresponding sources.</p>@@notice@@</div></dialog>
+<script>@@sql@@</script>
+<script>@@app@@</script>
+</body>
+</html>

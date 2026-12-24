@@ -1,0 +1,351 @@
+{
+  "scope": "travel/demo",
+  "key": {
+    "kt": "entry",
+    "pk": 0,
+    "loc": [
+      {
+        "kt": "statement",
+        "lk": "2026-11"
+      },
+      {
+        "kt": "account",
+        "lk": "acct-7"
+      }
+    ]
+  },
+  "events": [
+    {
+      "record": {
+        "key": {
+          "kt": "account",
+          "pk": "acct-7"
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "label": "Travel"
+      },
+      "effective": "2026-11-02T09:15:00.000Z",
+      "until": null,
+      "recorded": "2026-11-02T09:15:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "statement",
+          "pk": "2026-11",
+          "loc": [
+            {
+              "kt": "account",
+              "lk": "acct-7"
+            }
+          ]
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "status": "open"
+      },
+      "effective": "2026-11-02T09:15:00.000Z",
+      "until": null,
+      "recorded": "2026-11-02T09:15:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "entry",
+          "pk": 0,
+          "loc": [
+            {
+              "kt": "statement",
+              "lk": "2026-11"
+            },
+            {
+              "kt": "account",
+              "lk": "acct-7"
+            }
+          ]
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "amountMinor": -1250,
+        "currency": "USD",
+        "category": "books",
+        "refs": {
+          "merchant": {
+            "key": {
+              "kt": "merchant",
+              "pk": "m-9"
+            }
+          }
+        }
+      },
+      "effective": "2026-11-02T09:15:00.000Z",
+      "until": null,
+      "recorded": "2026-11-02T09:15:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "entry",
+          "pk": 1,
+          "loc": [
+            {
+              "kt": "statement",
+              "lk": "2026-11"
+            },
+            {
+              "kt": "account",
+              "lk": "acct-7"
+            }
+          ]
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "amountMinor": -2300,
+        "currency": "USD",
+        "category": "maps",
+        "refs": {
+          "merchant": {
+            "key": {
+              "kt": "merchant",
+              "pk": "m-9"
+            }
+          }
+        }
+      },
+      "effective": "2026-11-02T09:15:00.000Z",
+      "until": null,
+      "recorded": "2026-11-02T09:15:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "merchant",
+          "pk": "m-9"
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "name": "North Pier Books"
+      },
+      "effective": "2026-11-02T09:15:00.000Z",
+      "until": null,
+      "recorded": "2026-11-02T09:15:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "entry",
+          "pk": 0,
+          "loc": [
+            {
+              "kt": "statement",
+              "lk": "2026-11"
+            },
+            {
+              "kt": "account",
+              "lk": "acct-7"
+            }
+          ]
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-04T00:00:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "amountMinor": -900,
+        "currency": "USD",
+        "category": "books",
+        "refs": {
+          "merchant": {
+            "key": {
+              "kt": "merchant",
+              "pk": "m-9"
+            }
+          }
+        }
+      },
+      "effective": "2026-11-08T00:00:00.000Z",
+      "until": null,
+      "recorded": "2026-11-04T00:00:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "entry",
+          "pk": 0,
+          "loc": [
+            {
+              "kt": "statement",
+              "lk": "2026-11"
+            },
+            {
+              "kt": "account",
+              "lk": "acct-7"
+            }
+          ]
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-05T12:00:00.000Z"
+          },
+          "deleted": {
+            "at": null
+          }
+        },
+        "amountMinor": -1150,
+        "currency": "USD",
+        "category": "books",
+        "refs": {
+          "merchant": {
+            "key": {
+              "kt": "merchant",
+              "pk": "m-9"
+            }
+          }
+        }
+      },
+      "effective": "2026-11-02T09:15:00.000Z",
+      "until": "2026-11-08T00:00:00.000Z",
+      "recorded": "2026-11-05T12:00:00.000Z"
+    },
+    {
+      "record": {
+        "key": {
+          "kt": "entry",
+          "pk": 0,
+          "loc": [
+            {
+              "kt": "statement",
+              "lk": "2026-11"
+            },
+            {
+              "kt": "account",
+              "lk": "acct-7"
+            }
+          ]
+        },
+        "events": {
+          "created": {
+            "at": "2026-11-02T09:15:00.000Z"
+          },
+          "updated": {
+            "at": "2026-11-06T00:00:00.000Z"
+          },
+          "deleted": {
+            "at": "2026-11-10T00:00:00.000Z"
+          }
+        },
+        "amountMinor": -900,
+        "currency": "USD",
+        "category": "books",
+        "refs": {
+          "merchant": {
+            "key": {
+              "kt": "merchant",
+              "pk": "m-9"
+            }
+          }
+        }
+      },
+      "effective": "2026-11-10T00:00:00.000Z",
+      "until": null,
+      "recorded": "2026-11-06T00:00:00.000Z"
+    }
+  ],
+  "queries": [
+    {
+      "effective": "2026-11-04T00:00:00.000Z",
+      "knownAt": "2026-11-04T00:00:00.000Z",
+      "amountMinor": -1250
+    },
+    {
+      "effective": "2026-11-04T00:00:00.000Z",
+      "knownAt": "2026-11-05T12:00:00.000Z",
+      "amountMinor": -1150
+    },
+    {
+      "effective": "2026-11-08T00:00:00.000Z",
+      "knownAt": "2026-11-02T09:15:00.000Z",
+      "amountMinor": -1250
+    },
+    {
+      "effective": "2026-11-08T00:00:00.000Z",
+      "knownAt": "2026-11-04T00:00:00.000Z",
+      "amountMinor": -900
+    },
+    {
+      "effective": "2026-11-08T00:00:00.000Z",
+      "knownAt": "2026-11-06T00:00:00.000Z",
+      "amountMinor": -900
+    },
+    {
+      "effective": "2026-11-10T00:00:00.000Z",
+      "knownAt": "2026-11-04T00:00:00.000Z",
+      "amountMinor": -900
+    },
+    {
+      "effective": "2026-11-10T00:00:00.000Z",
+      "knownAt": "2026-11-06T00:00:00.000Z",
+      "amountMinor": null
+    },
+    {
+      "effective": "2026-11-01T00:00:00.000Z",
+      "knownAt": "2026-11-06T00:00:00.000Z",
+      "amountMinor": null
+    }
+  ]
+}
