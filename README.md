@@ -1,4 +1,10 @@
+[![Fjell Studio · Interactive lab. Follow a change from storage to screen.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/studio.jpg)](https://getfjell.com/studio/index.html)
+
+[Field guide](https://getfjell.com/studio/index.html) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell Studio
+
+> Investigate a changed answer with local fixtures. Switch between match-day and current registration, then explain the score using the evidence.
 
 **Who gets the goal after a transfer?** Replay a match in SQLite. Change the
 join, credit a goal to the wrong player, or change which day the bank learned
