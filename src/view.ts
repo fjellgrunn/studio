@@ -33,24 +33,24 @@ export const buttons = (labels: string[], active: number, kind: string) =>
 
 const texts = [
   [
-    "Fjell Cup · 14 June 2026",
-    "Who gets the goal?",
-    "Mina scores for Harbor. In July she joins Summit. Can you move a player between clubs without changing the result of a match?",
+    "Sample application · Fjell Cup",
+    "Join historical records",
+    "Each appearance refers to a registration at kickoff. Select Transfer to add a new registration, then compare the result of joining on the original key or the current club.",
   ],
   [
     "Transfer · 1 July 2026",
-    "New club, same goal.",
-    "Mina has a new registration at Summit. Her appearance still points to the Harbor registration she used at kickoff. The result holds.",
+    "Keep the original key",
+    "A transfer adds a new registration. The appearance still refers to the registration at kickoff, so the historical join returns the same score.",
   ],
   [
     "Fault · Wrong join",
-    "The winner changed.",
+    "Join on the wrong key",
     "This query credits each goal to the player’s current club. The exact same 28 records now give Summit the win. Inspect the SQL join below.",
   ],
   [
     "Fault · Swapped goals",
-    "Right score, wrong scorer.",
-    "Give Mina’s goal to Jon. Both played for Harbor, so the score and lineup still pass. Checking individual scorers catches the change.",
+    "Check individual rows",
+    "Swapping two goal references leaves the totals unchanged. The scorer check detects the incorrect assignments.",
   ],
 ] as const;
 const points: Record<number, [number, number][]> = {
@@ -115,18 +115,18 @@ export function statement(j: Journey, id: number) {
   const description =
     mode === 0
       ? asKnown === 0
-        ? "On November 4 the bank showed a $12.50 book purchase. Change the knowledge date to include a correction received a day later."
-        : "A correction arrived November 5. It sets the earlier purchase to $11.50 and keeps the original report reproducible."
+        ? "Select an entry to inspect its key, SQLite row and API response. Keep Effective on at Nov 4 and change Known by to Nov 5 to include a correction."
+        : "The Nov 5 correction changes entry 0 from −$12.50 to −$11.50. The total increases by $1.00. Set Known by to Nov 4 to reproduce the earlier query."
       : mode === 1
-        ? "The $9.00 adjustment was scheduled on November 4 for November 8. It takes effect when the business date reaches the 8th."
+        ? "Entry 0 changes to −$9.00 on Nov 8. This value was recorded on Nov 4. Its effective date determines when it contributes to the total."
         : asKnown < 2
-          ? "On this knowledge date the bank still expected the $9.00 entry to be active. Advance to November 7 to include the cancellation."
-          : "A cancellation recorded November 6 takes effect November 10. Entry zero is now absent. The earlier statement remains reproducible.";
-  const story = `<div class="eyebrow">Travel account · November 2026</div><h1 id="question">What did we know?</h1><p class="lead">${description}</p>
+          ? "Entry 0 remains active in this snapshot. Set Known by to Nov 7 to include the cancellation recorded on Nov 6."
+          : "The cancellation recorded on Nov 6 takes effect on Nov 10. Only entry 1 contributes to the total. Move either date back to compare the result.";
+  const story = `<div class="eyebrow">SQLite · Account entries</div><h1 id="question">Query a record by date</h1><p class="lead">${description}</p>
  <div class="date"><strong>Effective on</strong>${tabs("Effective date", choices("mode", ["Nov 4", "Nov 8", "Nov 10"], mode))}</div>
  <div class="date"><strong>Known by</strong>${tabs("Knowledge date", choices("known", ["Nov 4", "Nov 5", "Nov 7"], asKnown))}</div>
  <div class="checks"><strong>Nov 4 checks</strong>${result.checks.map((t) => pill(t.ok, t.name)).join("")}</div>
- <p class="note">Changes from the original statement may be intentional. <button id="see-proof" class="link">See evidence ↓</button></p>`;
+ <p class="note">The checks compare this result with the original Nov 4 statement. <button id="see-proof" class="link">See evidence ↓</button></p>`;
   const panel = `<div class="board account"><div class="boardbar"><span>acct-7 · Travel</span><span>USD</span></div><span class="sub">Statement total</span><strong id="score">${balance}</strong><div class="slip"><div class="boardbar"><span>Nov ${[4, 8, 10][mode]}</span><span>${rows.length} ${rows.length === 1 ? "entry" : "entries"}</span></div>
  ${rows.map((r) => `<button data-pick="${r.key.pk}" id="pick-${r.key.pk}" aria-pressed="${id === r.key.pk}"><span><strong>${esc(j.lookup(r.refs!.merchant!.key).name)}</strong><small>Entry ${r.key.pk} · ${esc(r.category)}</small></span><b>${money(r.amountMinor)}</b></button>`).join("")}
  ${rows.length < 2 ? "<p>Entry 0 is inactive on this date.</p>" : ""}</div>

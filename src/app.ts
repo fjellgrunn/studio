@@ -79,7 +79,7 @@ function bootError(e: unknown) {
 async function run() {
   const SQL = await startSQL();
   let world: World =
-    url.searchParams.get("journey") === "ledger" ? "ledger" : "cup";
+    url.searchParams.get("journey") === "cup" ? "cup" : "ledger";
   let lang = language(),
     demo = world === "cup" ? 0 : 5;
   let current = 0,

@@ -1,15 +1,14 @@
-[![Fjell Studio · Interactive lab. Follow a change from storage to screen.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/studio.jpg)](https://getfjell.com/studio/index.html)
-
-[Field guide](https://getfjell.com/studio/index.html) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
-
 # Fjell Studio
 
-> Investigate a changed answer with local fixtures. Switch between match-day and current registration, then explain the score using the evidence.
+Inspect a Fjell Item in SQLite, compare its stored fields with a REST or GraphQL response, and verify a query against a contract. The browser application uses synthetic records and runs locally.
 
-**Who gets the goal after a transfer?** Replay a match in SQLite. Change the
-join, credit a goal to the wrong player, or change which day the bank learned
-of a correction. See exactly which assertions fail. Select a player or a
-posting and trace its full key, storage representation and client view.
+[Open Studio](https://getfjell.com/studio/index.html) · [Download the offline build](https://getfjell.com/studio/Fjell-Studio.zip)
+
+## Query an account entry
+
+Select entry `0`. Compare its complete key with the SQL columns in **Record**. Keep **Effective on** at November 4 and change **Known by** to November 5. A correction changes the amount by $1.00. The total changes from −$35.50 to −$34.50. Set **Known by** back to November 4 to repeat the original read.
+
+The [Cup sample](https://getfjell.com/studio/index.html?journey=cup) is a separate SQL join exercise. It shows how a current relationship can give the wrong historical answer even when every stored row matches.
 
 [Specification](https://github.com/fjellgrunn/specification) ·
 [Conformance](https://github.com/fjellgrunn/conformance) ·
@@ -32,7 +31,7 @@ Open `dist/index.html` directly, or serve `dist/` on loopback.
 python3 -m http.server 8042 --bind 127.0.0.1 --directory dist
 ```
 
-Visit [the match](http://127.0.0.1:8042/) or
+Visit [the ledger](http://127.0.0.1:8042/), [the Cup sample](http://127.0.0.1:8042/?journey=cup) or
 [the ledger with Rust examples](http://127.0.0.1:8042/?journey=ledger&language=rust).
 The HTML embeds SQL, font, images, example listings and runtime code. Once
 built, running an experiment needs no service or network. Only language
@@ -40,13 +39,10 @@ preference persists across reloads when local storage is available. Opening
 external source links requires a connection. Saving a Doctor project writes
 a JSON file with this lab's synthetic data to your download directory.
 
-## What to try
+## Operations and results
 
 | Experiment | Observe |
 | --- | --- |
-| Kickoff → Transfer | The appearance still points to the original registration. The score stays 2–1. |
-| Transfer → Today’s club | All 28 records are identical. A different SQL join awards Mina’s goal to Summit. Look at Evidence. |
-| Swap goals | Both goals still belong to Harbor. The scorer contract alone detects the mistake. |
 | Account ledger | Hold November 4 effective time fixed. Change the knowledge date to November 5. A corrected entry changes the balance by one dollar. |
 | Record | Compare the key, SQLite columns, one document branch, REST view, GraphQL result and browser Map. |
 | Move data | Copy a few records, continue, inspect the readback, then roll back. A good copy can preserve a bad answer. |
@@ -54,9 +50,17 @@ a JSON file with this lab's synthetic data to your download directory.
 | Offline edits | Two devices race. Retry the first request, then choose whether to apply the second edit after review. |
 | Evidence | Save the exact problem for [Doctor](https://github.com/fjellgrunn/doctor) or [MCP](https://github.com/fjellgrunn/mcp). |
 
-## What runs here
+### Optional sample application · historical joins
 
-This **v0.1.0 source release** uses synthetic records for teaching. Keep production data outside the lab.
+| Cup sample | Result |
+| --- | --- |
+| Kickoff → Transfer | The appearance still points to the original registration. The score stays 2–1. |
+| Transfer → Today’s club | All 28 records are identical. A different SQL join awards Mina’s goal to Summit. Look at Evidence. |
+| Swap goals | Both goals still belong to Harbor. The scorer contract alone detects the mistake. |
+
+## Implementation and limits
+
+The browser build uses the **v0.1.0 source libraries** and their original fixtures. Keep production data outside the lab.
 The browser calls [Schema](https://github.com/fjellgrunn/schema),
 [Contracts](https://github.com/fjellgrunn/contracts),
 [Bridge](https://github.com/fjellgrunn/bridge),
