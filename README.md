@@ -2,11 +2,11 @@
 
 Inspect a Fjell Item in SQLite, compare its stored fields with a REST or GraphQL response, and verify a query against a contract. The browser application uses synthetic records and runs locally.
 
-[Open Studio](https://getfjell.com/studio/index.html) · [Download the offline build](https://getfjell.com/studio/Fjell-Studio.zip)
+[Open Studio](https://getfjell.com/studio/index.html) · [Download Studio 0.2.0 for offline use](https://github.com/fjellgrunn/studio/releases/download/v0.2.0/Fjell-Studio.zip)
 
 ## Inspect a storage decision
 
-Download [Studio 0.2.0 and the Decisions package](https://github.com/fjellgrunn/studio/releases/tag/v0.2.0) or build `dist/decisions.html` below. See the [component installation guide](decisions/docs/stores.md).
+[Open the Decisions demo](https://getfjell.com/studio/decisions.html) or open `decisions.html` in the extracted ZIP. To run the example in Node.js, download the [Decisions package and sample apps](https://github.com/fjellgrunn/studio/releases/tag/v0.2.0) and follow the [storage setup guide](decisions/docs/stores.md).
 
 Stage a hold, an offer or a coverage change. Compare the current answer and its proposed replacement, inspect the evidence, and test a stale approval. Under **Inquiry**, change the objective, spend a limited number of credits on owner replies and advance the clock. Under **Plans**, compare two measured PostgreSQL index trials at a different number of expected reads.
 
