@@ -154,6 +154,17 @@ def visit(browser, url, engine, compat, folder, run_axe, inline):
         page.close()
         print(engine, "JavaScript fallback and URL preferences passed", flush=True)
         return
+    # The unqualified URL opens the database example. Explicit Cup links still work.
+    assert text("score") == "−$35.50", repr(text("score"))
+    assert el("ledger").get_attribute("aria-pressed") == "true"
+    assert json.loads(output())["key"]["pk"] == 0
+    click("known-1")
+    assert text("score") == "−$34.50"
+    click("cup")
+    if urlsplit(page.url).scheme in ("http", "https"):
+        assert "journey=cup" in page.url
+        page.reload()
+        el("score").wait_for()
     assert text("score") == "2 – 1", repr(text("score"))
     assert el("pitch").locator("img").count() == 2
     for width in (320, 360, 390, 600, 768, 891, 990, 1120, 1440):

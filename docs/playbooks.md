@@ -1,8 +1,16 @@
 # Fjell Studio playbooks
 
-## Reproduce a changed winner
+## Replay a correction
 
-1. In Cup choose Transfer. Confirm Harbor 2–1 and three passing checks.
+Select Account ledger. Keep the effective date on November 4. Switch Known by
+from November 4 to November 5. Expect −$35.50 and −$34.50. Select November 8
+to see the scheduled −$9.00 entry. At November 10, as known November 7, the
+cancellation is effective. The maps purchase remains. Restore both dates to November 4.
+Choose which reporting cutoff matters before accepting a changed balance.
+
+## Sample application · detect an incorrect historical join
+
+1. Choose Cup sample, then Transfer. Confirm Harbor 2–1 and three passing checks.
    Select Mina and compare Record → SQL with Record → Item. The match owns
    appearance 0. The registration key includes season 2026 and Harbor.
 2. Choose Today’s club. The 28 records have not changed. Evidence shows the
@@ -15,14 +23,6 @@
 4. Return to Transfer and compare the query and resulting answers. Separately
    try Swap goals. The individual scorer check should be the only failure.
    Never adjust expected results just because a copy verified.
-
-## Replay a correction
-
-Select Account ledger. Keep the effective date on November 4. Switch Known by
-from November 4 to November 5. Expect −$35.50 and −$34.50. Select November 8
-to see the scheduled −$9.00 entry. At November 10, as known November 7, the
-cancellation is effective. The maps purchase remains. Rewind both clocks.
-Choose which reporting cutoff matters before accepting a changed balance.
 
 ## Test storage, graph and edit boundaries
 
