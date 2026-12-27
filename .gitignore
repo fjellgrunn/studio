@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 *.tgz
 *.tsbuildinfo
 .venv/
@@ -13,3 +13,6 @@ __pycache__/
 /build/
 browser-results/
 /dist/
+
+/decisions/dist/
+/decisions/.lab-*/

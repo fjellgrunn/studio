@@ -1,6 +1,7 @@
 import { startSQL, Journey, type World } from "./engine";
 import { by, esc, choices, code, scenes } from "./view";
 import { panels, records, move, query, offline, evidence } from "./panels";
+import { mountInspector } from "./inspector";
 import examples from "../assets/listings.json";
 
 const names = ["TypeScript", "Rust", "Python"];
@@ -42,7 +43,7 @@ function language() {
     languages.findIndex((l) => value === l),
   );
 }
-function preferences(lang: number, world: World) {
+function preferences(lang: number, world: World | "decisions") {
   const value = languages[lang]!;
   try {
     localStorage.setItem(storageKey, value);
@@ -158,13 +159,48 @@ async function run() {
           : "");
     sources();
   }
+  const inspector = mountInspector(by("decisions-panel"), by("announce"));
+  const title = document.title;
+  let inspecting = false;
+  function toggleInspector(show: boolean) {
+    inspecting = show;
+    by("app").hidden = show;
+    by("session-info").hidden = show;
+    by("decision-info").hidden = !show;
+    by("decisions-panel").hidden = !show;
+    by("decisions").setAttribute("aria-pressed", String(show));
+    by("ledger").setAttribute(
+      "aria-pressed",
+      String(!show && world === "ledger"),
+    );
+    by("cup").setAttribute("aria-pressed", String(!show && world === "cup"));
+    const skip = document.querySelector<HTMLAnchorElement>(".skip")!;
+    skip.href = show ? "#di-title" : "#experiments";
+    skip.textContent = show ? "Skip to decisions" : "Skip to experiments";
+    document.title = show ? "Fjell Studio · Decisions" : title;
+    if (show) inspector.show();
+  }
   async function event(e: Event) {
     const t = (e.target as HTMLElement).closest<HTMLElement>(
       "button,select,input",
     );
     if (!t || rendering || (t.tagName === "BUTTON") !== (e.type === "click"))
       return;
+    if (t.closest("#decisions-panel")) return;
     const data = t.dataset;
+    if (t.id === "decisions") {
+      toggleInspector(true);
+      preferences(lang, "decisions");
+      return;
+    }
+    if (inspecting && t.id === "reset") {
+      inspector.reset();
+      return;
+    }
+    if (inspecting && data.world) {
+      toggleInspector(false);
+      preferences(lang, world);
+    }
     let focus = t.id,
       scroll = false,
       renderAll = true;
@@ -301,7 +337,10 @@ async function run() {
   await render();
   document.addEventListener("click", (e) => void event(e).catch(bootError));
   document.addEventListener("change", (e) => void event(e).catch(bootError));
-  by("app").hidden = false;
+  toggleInspector(
+    (url.searchParams.get("journey") ?? document.body.dataset.start) ===
+      "decisions",
+  );
   by("progress").hidden = true;
 }
 void run().catch(bootError);

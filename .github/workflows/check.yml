@@ -27,3 +27,33 @@ jobs:
           python -m pip install playwright==1.66.1
           python -m playwright install --with-deps chromium --only-shell
           python tests/browser.py --engine chromium --axe
+          python tests/decisions_browser.py --engine chromium --axe
+      - if: matrix.node == 24
+        name: Verify standalone and combined builds are identical
+        run: |
+          sha256sum dist/index.html dist/decisions.html > "$RUNNER_TEMP/studio.sha256"
+          npm ci --prefix decisions --ignore-scripts
+          node build.mjs
+          sha256sum --check "$RUNNER_TEMP/studio.sha256"
+  decisions:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: decisions
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run example
+      - run: npm run example:mcp
+      - run: npm run example:inquiry
+      - run: npm run verify
+      - run: npm pack --dry-run

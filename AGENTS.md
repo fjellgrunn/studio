@@ -1,4 +1,4 @@
-# Using fjell-studio 0.1.0 with an agent
+# Using fjell-studio 0.2.0 with an agent
 
 An interactive comparison can expose where a change in representation alters an answer. Use it to choose a regression test.
 
@@ -25,6 +25,10 @@ Inspect an Item across stores and replay a change against a contract in a browse
 A projection is insufficient for a replacement. Preserve typed IDs, including
 zero, immediate-parent-first containment and independent references. Never
 silently fill in missing fields or treat an unsupported guarantee as available.
+
+## Decisions
+
+For the `decisions` source package follow [its verification guide](decisions/AGENTS.md). To check the Studio integration build at the root first, then run `python tests/decisions_browser.py --engine chromium --axe`. The PostgreSQL lab is separate. Keep the browser import limited to the shared core.
 
 ## Before opening a change
 

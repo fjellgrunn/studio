@@ -48,3 +48,11 @@ Choose which reporting cutoff matters before accepting a changed balance.
 3. Compare the standalone file with the candidate field guide. Keep older
    revisions and use the guide's preview and rollback process. Building the
    lab never publishes a package or changes a hosted site.
+
+## Which reservations depend on a missing row?
+
+Open `dist/decisions.html` after a local build. Record the key and booking revision for request 0. **Block Helsinki** adds hold 0. The existing price and capacity rows do not change. The pending answer moves from HEL to FRA because eligibility requires the absence of a matching hold.
+
+Compare **D001** and **Preview** in the Evidence panel. Apply the change, try the withdrawn key and check the revision. Approve the current key, retry and verify one edit. Under **Trace the original estimate**, follow the retired parent to the original decision. Select request 3 to inspect the earlier assignment.
+
+For PostgreSQL, owner inquiries, MCP and measured alternatives, use the [Decisions QuickStarts](../decisions/README.md). Open only synthetic comparison files in this lab.

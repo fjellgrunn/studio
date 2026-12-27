@@ -1,0 +1,83 @@
+{
+  "name": "@fjell/decisions",
+  "version": "0.2.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Storage-independent decision rules, durable workflows, evidence replay, inquiry and authorization.",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fjellgrunn/studio.git",
+    "directory": "decisions"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE",
+    "docs",
+    "examples"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp.d.ts",
+      "import": "./dist/mcp.js"
+    },
+    "./optimizer": {
+      "types": "./dist/optimizer.d.ts",
+      "import": "./dist/optimizer.js"
+    },
+    "./store": {
+      "types": "./dist/store.d.ts",
+      "import": "./dist/store.js"
+    },
+    "./engine": {
+      "types": "./dist/engine.d.ts",
+      "import": "./dist/engine.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "node scripts/prune.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "example": "node examples/demo.mjs",
+    "example:mcp": "node examples/client.mjs",
+    "example:inquiry": "node examples/inquiry.mjs",
+    "verify": "node examples/policy.mjs && node examples/verify.mjs",
+    "prepack": "npm run build",
+    "test:stores": "python3 integration/local.py"
+  },
+  "dependencies": {
+    "@fjell/schema": "https://codeload.github.com/fjellgrunn/schema/tar.gz/b73c7a57dffb9bb2b226257810a33ebb00d64fea"
+  },
+  "devDependencies": {
+    "@fjell/optimizer": "https://codeload.github.com/fjellgrunn/optimizer/tar.gz/8f287002794b4972cb4db136315d9a2488ffebbd",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@fjell/optimizer": "0.1.x || 0.2.x",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  },
+  "peerDependenciesMeta": {
+    "@fjell/optimizer": {
+      "optional": true
+    },
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
+}

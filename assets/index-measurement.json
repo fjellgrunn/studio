@@ -1,0 +1,37 @@
+{
+  "format": "fjell.decisions.index-lab/1",
+  "postgres": "17.12",
+  "population": 16384,
+  "training": 8,
+  "holdout": 32,
+  "horizon": 25000,
+  "minBenefit": 0.1,
+  "generation": 0,
+  "temporaryIndexesRemaining": 0,
+  "explorationMs": 188.515224,
+  "recommended": "narrow",
+  "trials": [
+    {
+      "kind": "narrow",
+      "status": "eligible",
+      "meanMs": 0.4462335625000069,
+      "p95Ms": 0.5700110000000222,
+      "originalMeanMs": 1.5975141249999982,
+      "originalP95Ms": 2.41171300000002,
+      "bytes": 679936,
+      "buildMs": 20.00966199999999,
+      "fixedMs": 209.17332349999998
+    },
+    {
+      "kind": "covering",
+      "status": "eligible",
+      "meanMs": 0.5380525937500007,
+      "p95Ms": 0.6909310000000346,
+      "originalMeanMs": 1.708117999999999,
+      "originalP95Ms": 3.5018119999999726,
+      "bytes": 679936,
+      "buildMs": 18.89975800000002,
+      "fixedMs": 208.0634195
+    }
+  ]
+}
