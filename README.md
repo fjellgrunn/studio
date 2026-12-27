@@ -4,6 +4,14 @@ Inspect a Fjell Item in SQLite, compare its stored fields with a REST or GraphQL
 
 [Open Studio](https://getfjell.com/studio/index.html) · [Download the offline build](https://getfjell.com/studio/Fjell-Studio.zip)
 
+## Inspect a storage decision
+
+Download [Studio 0.2.0 and the Decisions package](https://github.com/fjellgrunn/studio/releases/tag/v0.2.0) or build `dist/decisions.html` below. See the [component installation guide](decisions/docs/stores.md).
+
+Stage a hold, an offer or a coverage change. Compare the current answer and its proposed replacement, inspect the evidence, and test a stale approval. Under **Inquiry**, change the objective, spend a limited number of credits on owner replies and advance the clock. Under **Plans**, compare two measured PostgreSQL index trials at a different number of expected reads.
+
+The browser runs the same [TypeScript decision evaluator](decisions/README.md) as the [storage components](decisions/docs/stores.md). The sample session stays in memory. **Open file** accepts a display-only comparison exported from the native PostgreSQL example. The generated report parser in `vendor/lib-postgresql` comes from the browser-safe PostgreSQL report entry. Update it with `node scripts/sync-index-report.mjs` after building the adjacent lib-postgresql checkout. The browser has no database credentials, owner connection or remote write path.
+
 ## Query an account entry
 
 Select entry `0`. Compare its complete key with the SQL columns in **Record**. Keep **Effective on** at November 4 and change **Known by** to November 5. A correction changes the amount by $1.00. The total changes from −$35.50 to −$34.50. Set **Known by** back to November 4 to repeat the original read.
@@ -31,7 +39,7 @@ Open `dist/index.html` directly, or serve `dist/` on loopback.
 python3 -m http.server 8042 --bind 127.0.0.1 --directory dist
 ```
 
-Visit [the ledger](http://127.0.0.1:8042/), [the Cup sample](http://127.0.0.1:8042/?journey=cup) or
+Visit [the ledger](http://127.0.0.1:8042/), [Decisions](http://127.0.0.1:8042/?journey=decisions), [the Cup sample](http://127.0.0.1:8042/?journey=cup) or
 [the ledger with Rust examples](http://127.0.0.1:8042/?journey=ledger&language=rust).
 The HTML embeds SQL, font, images, example listings and runtime code. Once
 built, running an experiment needs no service or network. Only language
@@ -43,6 +51,9 @@ a JSON file with this lab's synthetic data to your download directory.
 
 | Experiment | Observe |
 | --- | --- |
+| Affected decisions | Stage a hold and check one replacement, one withdrawal, one unchanged proposal and one review. |
+| Budgeted inquiry | Ask two owners, expire a reply, and inspect the evidence needed to continue. |
+| Index alternatives | Inspect paired timings and storage costs. Test whether an index pays back its build cost at the selected read count. |
 | Account ledger | Hold November 4 effective time fixed. Change the knowledge date to November 5. A corrected entry changes the balance by one dollar. |
 | Record | Compare the key, SQLite columns, one document branch, REST view, GraphQL result and browser Map. |
 | Move data | Copy a few records, continue, inspect the readback, then roll back. A good copy can preserve a bad answer. |
@@ -102,6 +113,9 @@ python -m playwright install --with-deps chromium firefox webkit
 python tests/browser.py --engine chromium --axe
 python tests/browser.py --engine firefox --axe
 python tests/browser.py --engine webkit --axe
+python tests/decisions_browser.py --engine chromium --axe
+python tests/decisions_browser.py --engine firefox --file
+python tests/decisions_browser.py --engine webkit --file
 ```
 
 Use `--url http://127.0.0.1:8042/` to test a served build. The suite

@@ -1,4 +1,5 @@
 import { build } from "esbuild";
+import { fileURLToPath } from "node:url";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 const file = (f) => readFileSync(f, "utf8");
 const data = (f) => readFileSync(f).toString("base64");
@@ -53,7 +54,15 @@ const sql = `window.initSqlJs=async function(){
   return runtime
  }catch{return fallback()}
 }`;
+// A developer may have installed the optional server package as well.
+// Resolve one reviewed Schema revision regardless of nested node_modules.
+const schema = "@fjell/schema";
+const pinned = (path) => JSON.parse(file(path)).dependencies[schema];
+if (pinned("package.json") !== pinned("decisions/package.json")) {
+  throw Error("Studio and Decisions must use the same Schema revision.");
+}
 const app = await build({
+  alias: { [schema]: fileURLToPath(import.meta.resolve(schema)) },
   entryPoints: ["src/app.ts"],
   bundle: true,
   write: false,
@@ -82,7 +91,10 @@ const app = await build({
 const script = (s) => s.replace(/<\/script/gi, "<\\/script");
 const parts = {
   favicon: data("assets/favicon.svg"),
-  css: file("src/style.css").replace("__FONT__", data("assets/dm-sans.woff2")),
+  css:
+    file("src/style.css").replace("__FONT__", data("assets/dm-sans.woff2")) +
+    "\n" +
+    file("src/decisions.css"),
   notice,
   sql: script(sql),
   app: script(app.outputFiles[0].text),
@@ -98,3 +110,17 @@ console.log(
   Buffer.byteLength(html),
   "bytes",
 );
+
+writeFileSync(
+  "dist/decisions.html",
+  html.replace('data-start="ledger"', 'data-start="decisions"'),
+);
+await build({
+  entryPoints: ["src/decisions.ts"],
+  outfile: "build/decisions.mjs",
+  bundle: true,
+  packages: "external",
+  format: "esm",
+  platform: "node",
+  target: "node22",
+});

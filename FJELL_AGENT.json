@@ -7,7 +7,7 @@
   "distribution": {
     "name": "fjell-studio",
     "channel": "source",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "entry": "AGENTS.md"
   },
   "decision": {
@@ -18,7 +18,10 @@
   "integration": {
     "surface": [
       "src/engine.ts",
-      "src/catalog.ts"
+      "src/catalog.ts",
+      "src/inspector.ts",
+      "src/index-plans.ts",
+      "decisions/src/index.ts"
     ],
     "approach": "Trace one comparison through the TypeScript engine, then use the browser suite for user-visible behavior. The static browser application can be checked independently of any production database.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
@@ -45,7 +48,9 @@
   "related": [
     "contracts",
     "example-team",
-    "graph-planner"
+    "graph-planner",
+    "optimizer",
+    "placement"
   ],
   "reading": {
     "integration": "agent/use.md",
